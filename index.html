@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teranga Dakar – Restaurant Sénégalais</title>
+
+  <!-- Polices Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Notre fichier CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HERO : bannière principale en haut de la page
+  ============================================================ -->
+  <header class="hero">
+    <div class="hero-badge">Restaurant</div>
+    <h1>Teranga <span>Dakar</span></h1>
+    <p class="hero-sous-titre">Saveurs authentiques du Sénégal</p>
+    <div class="hero-ligne"></div>
+  </header>
+
+
+  <!-- ============================================================
+       BARRE DE NAVIGATION : filtres + bouton panier
+  ============================================================ -->
+  <div class="barre-menu">
+
+    <!-- Les boutons de filtre sont créés automatiquement par JS -->
+    <nav class="filtres-conteneur" id="filtres"></nav>
+
+    <!-- Bouton panier avec un badge qui affiche le nombre d'articles -->
+    <button class="btn-panier" id="btn-panier">
+      🛒 Panier
+      <span class="panier-badge" id="panier-badge">0</span>
+    </button>
+
+  </div>
+
+
+  <!-- ============================================================
+       TITRE DE SECTION + COMPTEUR DE PLATS
+  ============================================================ -->
+  <div class="section-titre">
+    <h2>Notre menu</h2>
+    <p>Cliquez sur un plat pour commander</p>
+  </div>
+  <p class="compteur" id="compteur"></p>
+
+
+  <!-- ============================================================
+       GRILLE DES PLATS
+       Vide ici — JavaScript va créer les cartes automatiquement
+  ============================================================ -->
+  <main class="grille" id="grille"></main>
+
+
+  <!-- ============================================================
+       MODALE : détail d'un plat + ajout au panier
+       Cachée par défaut, s'ouvre au clic sur une carte
+  ============================================================ -->
+  <div class="modale-fond" id="modale-detail">
+    <div class="modale">
+
+      <!-- Grande photo du plat -->
+      <img class="modale-photo" id="m-photo" src="" alt="" />
+
+      <div class="modale-corps">
+        <!-- Nom et description complète -->
+        <div class="modale-nom"  id="m-nom"></div>
+        <div class="modale-desc" id="m-desc"></div>
+
+        <!-- Prix + sélecteur de quantité -->
+        <div class="modale-bas">
+          <div class="modale-prix" id="m-prix"></div>
+
+          <!-- Boutons − et + pour choisir la quantité -->
+          <div class="quantite-wrap">
+            <button class="btn-qte" id="btn-moins">−</button>
+            <span class="qte-val" id="qte-val">1</span>
+            <button class="btn-qte" id="btn-plus">+</button>
+          </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="modale-actions">
+          <button class="btn-ajouter" id="btn-ajouter">Ajouter au panier</button>
+          <button class="btn-annuler" id="m-fermer">Annuler</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       PANNEAU PANIER
+       Glisse depuis la droite quand on clique sur "Panier"
+  ============================================================ -->
+  <div class="panier-fond" id="panier-fond">
+    <div class="panier-panel">
+
+      <!-- En-tête -->
+      <div class="panier-header">
+        <h3>Mon panier</h3>
+        <button class="panier-close" id="panier-close">✕</button>
+      </div>
+
+      <!-- Liste des articles commandés (remplie par JS) -->
+      <div class="panier-liste" id="panier-liste"></div>
+
+      <!-- Total + bouton confirmer -->
+      <div class="panier-footer">
+        <div class="panier-total">
+          Total : <span id="panier-total">0 FCFA</span>
+        </div>
+        <button class="btn-commander" id="btn-commander">
+          Confirmer la commande
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MODALE CONFIRMATION
+       S'affiche après avoir cliqué "Confirmer la commande"
+  ============================================================ -->
+  <div class="modale-fond" id="modale-confirmation">
+    <div class="modale modale-confirm">
+      <div class="confirm-icone">✓</div>
+      <div class="confirm-titre">Commande envoyée !</div>
+      <!-- Récapitulatif généré par JS -->
+      <div class="confirm-desc" id="confirm-desc"></div>
+      <button class="btn-ajouter" id="confirm-fermer">Retour au menu</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       PIED DE PAGE
+  ============================================================ -->
+  <footer class="pied">
+    <span>Teranga Dakar</span> &nbsp;·&nbsp; Ouvert 7j/7 · 12h–23h &nbsp;·&nbsp; Dakar, Sénégal
+  </footer>
+
+  <!-- JS en bas du body : la page charge avant le script -->
+  <script src="script.js"></script>
+
+</body>
+</html>

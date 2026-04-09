@@ -1,0 +1,625 @@
+/* ================================================================
+   FICHIER : style.css
+   RÔLE    : Apparence complète du site (couleurs, mise en page,
+             animations, modale, panier...)
+================================================================ */
+
+
+/* ----------------------------------------------------------------
+   1. VARIABLES DE COULEURS
+   Modifier ces valeurs change le thème de tout le site.
+   Utilisation dans le code : color: var(--or);
+---------------------------------------------------------------- */
+:root {
+  --or:         #C8882A;
+  --or-clair:   #F5E6C8;
+  --terre:      #8B3A1A;
+  --creme:      #FAF6EE;
+  --texte:      #1A1208;
+  --texte-doux: #6B5B3E;
+  --danger:     #c0392b;   /* rouge pour le bouton supprimer */
+}
+
+
+/* ----------------------------------------------------------------
+   2. RESET & BASE
+---------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--creme);
+  color: var(--texte);
+}
+
+
+/* ----------------------------------------------------------------
+   3. HERO
+---------------------------------------------------------------- */
+.hero {
+  background: var(--terre);
+  padding: 3.5rem 1.5rem 2.5rem;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--or);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  padding: 5px 14px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: #FAF6EE;
+  line-height: 1.1;
+}
+
+/* Le mot "Dakar" en doré */
+.hero h1 span { color: var(--or); }
+
+.hero-sous-titre {
+  font-size: 15px;
+  color: rgba(250,246,238,0.7);
+  margin-top: 0.8rem;
+  font-weight: 300;
+}
+
+.hero-ligne {
+  width: 48px;
+  height: 2px;
+  background: var(--or);
+  margin: 1.5rem auto 0;
+}
+
+
+/* ----------------------------------------------------------------
+   4. BARRE DE NAVIGATION (filtres + bouton panier)
+   On utilise flexbox pour mettre les filtres à gauche
+   et le bouton panier à droite.
+---------------------------------------------------------------- */
+.barre-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* filtres à gauche, panier à droite */
+  padding: 1.2rem 1rem 0.5rem;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.filtres-conteneur {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Bouton filtre individuel */
+.btn-filtre {
+  padding: 7px 16px;
+  border-radius: 99px;
+  border: 1.5px solid var(--or);
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--or);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-filtre:hover  { background: var(--or-clair); }
+.btn-filtre.actif  { background: var(--or); color: #fff; }
+
+/* Bouton panier avec badge compteur */
+.btn-panier {
+  position: relative;    /* pour positionner le badge en absolu */
+  padding: 8px 20px;
+  border-radius: 99px;
+  border: none;
+  background: var(--terre);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.btn-panier:hover { background: var(--or); }
+
+/* Badge rouge avec le nombre d'articles */
+.panier-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ----------------------------------------------------------------
+   5. TITRE DE SECTION & COMPTEUR
+---------------------------------------------------------------- */
+.section-titre {
+  text-align: center;
+  padding: 1.2rem 1rem 0.4rem;
+}
+
+.section-titre h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--terre);
+}
+
+.section-titre p {
+  font-size: 13px;
+  color: var(--texte-doux);
+  margin-top: 4px;
+}
+
+.compteur {
+  text-align: center;
+  font-size: 12px;
+  color: var(--texte-doux);
+  padding: 0.3rem 0 0.8rem;
+}
+
+
+/* ----------------------------------------------------------------
+   6. GRILLE DES PLATS
+---------------------------------------------------------------- */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  padding: 0 1rem 3rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Carte d'un plat */
+.carte-plat {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(200,136,42,0.15);
+  overflow: hidden;
+  cursor: pointer;
+  animation: apparition 0.3s ease forwards;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.carte-plat:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(139,58,26,0.12);
+}
+
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Photo du plat (occupe toute la largeur de la carte) */
+.plat-photo {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;      /* recadre sans déformer l'image */
+  display: block;
+}
+
+/* Zone de texte sous la photo */
+.plat-corps {
+  padding: 12px 14px 14px;
+}
+
+.plat-nom {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: var(--texte);
+}
+
+.plat-description {
+  font-size: 12px;
+  color: var(--texte-doux);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* Bas de carte : prix + badge */
+.plat-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.plat-prix {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--terre);
+  font-family: 'Playfair Display', serif;
+}
+
+.badge {
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-plat-principal { background: #F5E6C8; color: #8B3A1A; }
+.badge-entree         { background: #D8F3DC; color: #1B4332; }
+.badge-boisson        { background: #E3F2FD; color: #0D47A1; }
+.badge-dessert        { background: #FCE4EC; color: #880E4F; }
+
+
+/* ----------------------------------------------------------------
+   7. MODALE DÉTAIL D'UN PLAT
+---------------------------------------------------------------- */
+
+/* Fond sombre derrière la modale */
+.modale-fond {
+  display: none;           /* invisible par défaut */
+  position: fixed;
+  inset: 0;
+  background: rgba(26,18,8,0.6);
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+}
+
+/* JS ajoute cette classe pour rendre la modale visible */
+.modale-fond.ouvert { display: flex; }
+
+/* Fenêtre blanche */
+.modale {
+  background: var(--creme);
+  border-radius: 20px;
+  max-width: 400px;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(200,136,42,0.2);
+}
+
+/* Grande photo en haut de la modale */
+.modale-photo {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Corps texte de la modale */
+.modale-corps {
+  padding: 1.2rem 1.5rem 1.5rem;
+}
+
+.modale-nom {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--terre);
+}
+
+.modale-desc {
+  font-size: 14px;
+  color: var(--texte-doux);
+  margin-top: 8px;
+  line-height: 1.65;
+}
+
+/* Ligne prix + quantité */
+.modale-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.2rem;
+}
+
+.modale-prix {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--or);
+  font-family: 'Playfair Display', serif;
+}
+
+/* Sélecteur de quantité : [ − ] 1 [ + ] */
+.quantite-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-qte {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--or);
+  background: transparent;
+  color: var(--or);
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.btn-qte:hover { background: var(--or); color: #fff; }
+
+.qte-val {
+  font-size: 18px;
+  font-weight: 500;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Boutons d'action en bas de la modale */
+.modale-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 1.2rem;
+}
+
+.btn-ajouter {
+  flex: 1;
+  padding: 11px;
+  border-radius: 99px;
+  border: none;
+  background: var(--or);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-ajouter:hover { background: var(--terre); }
+
+.btn-annuler {
+  padding: 11px 20px;
+  border-radius: 99px;
+  border: 1.5px solid var(--texte-doux);
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--texte-doux);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-annuler:hover { background: #f0ece4; }
+
+
+/* ----------------------------------------------------------------
+   8. PANNEAU PANIER (glisse depuis la droite)
+---------------------------------------------------------------- */
+
+/* Fond semi-transparent derrière le panneau */
+.panier-fond {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,18,8,0.45);
+  z-index: 300;
+  justify-content: flex-end; /* panneau collé à droite */
+}
+
+.panier-fond.ouvert { display: flex; }
+
+/* Panneau blanc à droite */
+.panier-panel {
+  background: #fff;
+  width: 100%;
+  max-width: 380px;
+  height: 100%;
+  display: flex;
+  flex-direction: column; /* disposition en colonne */
+  animation: glisserDroite 0.25s ease;
+}
+
+@keyframes glisserDroite {
+  from { transform: translateX(100%); } /* part hors écran à droite */
+  to   { transform: translateX(0); }    /* arrive à sa place */
+}
+
+/* En-tête du panier */
+.panier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid rgba(200,136,42,0.15);
+}
+
+.panier-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--terre);
+}
+
+.panier-close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--texte-doux);
+  padding: 4px 8px;
+}
+
+/* Liste des articles (zone défilante si beaucoup d'articles) */
+.panier-liste {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.5rem;
+}
+
+/* Message quand le panier est vide */
+.panier-vide {
+  text-align: center;
+  color: var(--texte-doux);
+  font-size: 14px;
+  margin-top: 2rem;
+}
+
+/* Un article dans le panier */
+.article-panier {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(200,136,42,0.1);
+}
+
+/* Petite photo de l'article */
+.article-photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0; /* ne rétrécit pas */
+}
+
+.article-info { flex: 1; }
+
+.article-nom {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texte);
+}
+
+.article-sous {
+  font-size: 12px;
+  color: var(--texte-doux);
+  margin-top: 2px;
+}
+
+/* Bouton supprimer un article */
+.article-suppr {
+  background: none;
+  border: none;
+  color: var(--danger);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 6px;
+  flex-shrink: 0;
+}
+
+/* Pied du panier : total + bouton */
+.panier-footer {
+  padding: 1.2rem 1.5rem;
+  border-top: 1px solid rgba(200,136,42,0.15);
+}
+
+.panier-total {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--texte);
+  margin-bottom: 1rem;
+  text-align: right;
+}
+
+.panier-total span {
+  color: var(--or);
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+}
+
+.btn-commander {
+  width: 100%;
+  padding: 13px;
+  border-radius: 99px;
+  border: none;
+  background: var(--terre);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-commander:hover { background: var(--or); }
+
+
+/* ----------------------------------------------------------------
+   9. MODALE DE CONFIRMATION
+---------------------------------------------------------------- */
+.modale-confirm {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  max-width: 360px;
+}
+
+/* Icône ✓ verte */
+.confirm-icone {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #D8F3DC;
+  color: #1B4332;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.confirm-titre {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--terre);
+}
+
+.confirm-desc {
+  font-size: 14px;
+  color: var(--texte-doux);
+  margin-top: 10px;
+  line-height: 1.65;
+}
+
+/* Bouton "Retour au menu" */
+.modale-confirm .btn-ajouter {
+  margin-top: 1.5rem;
+  padding: 11px 30px;
+  flex: none; /* ne s'étire pas */
+}
+
+
+/* ----------------------------------------------------------------
+   10. PIED DE PAGE
+---------------------------------------------------------------- */
+.pied {
+  background: var(--terre);
+  color: rgba(250,246,238,0.7);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 13px;
+}
+
+.pied span { color: var(--or); }
